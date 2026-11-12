@@ -1,0 +1,121 @@
+/* ШІ-студія — токени дизайн-системи «Курс ChatGPT, Codex і Gemini» (tokens.json).
+   Світла тема — за замовчуванням; темна — за темою пристрою або data-theme="dark". */
+
+@font-face { font-family: "Unbounded"; src: url("../fonts/Unbounded_500Medium.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Unbounded"; src: url("../fonts/Unbounded_700Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Onest"; src: url("../fonts/Onest_400Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Onest"; src: url("../fonts/Onest_600SemiBold.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("../fonts/JetBrainsMono_400Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+
+:root {
+  color-scheme: light;
+  /* Колір — світла тема */
+  --bg: #fafafc;
+  --ink: #14121f;
+  --primary: #6440f5;
+  --accent: #c6f432;
+  --ink-muted: #55516a;
+  --surface: #ffffff;
+  --surface-sunken: #f0eff5;
+  --primary-soft: #f2eeff;
+  --line: #dcdae6;
+  --line-strong: #8a86a0;
+  --on-accent: #14121f;
+  --accent-hover: #b4e61c;
+  --accent-pressed: #9fcc12;
+  --accent-border: var(--ink);
+  --focus: #6440f5;
+  --disabled-bg: #e6e5ec;
+  --on-disabled: #625e77;
+  --success: #00708a;
+  --danger: #c4321c;
+  --warning: #8a5a00;
+  --link: var(--primary);
+  --shadow-pop: 4px 4px 0 #14121f;
+  --shadow-card: 0 1px 2px #14121f0f, 0 8px 24px -8px #14121f29;
+
+  /* Шрифти */
+  --font-display: "Unbounded", "Arial Black", system-ui, sans-serif;
+  --font-body: "Onest", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+
+  /* Відступи (крок 4px) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+
+  /* Радіуси */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 32px;
+  --radius-full: 9999px;
+
+  /* Сітка */
+  --container-max: 1200px;
+  --reading-max: 720px;
+  --gutter-mobile: 16px;
+  --gutter-tablet: 32px;
+  --gutter-desktop: 48px;
+  --tap-min: 48px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0f0e17;
+    --ink: #f4f3f8;
+    --primary: #9c85ff;
+    --accent: #c6f432;
+    --ink-muted: #aaa6bd;
+    --surface: #1a1826;
+    --surface-sunken: #14131e;
+    --primary-soft: #2a2350;
+    --line: #2d2a3d;
+    --line-strong: #6e6a85;
+    --on-accent: #0f0e17;
+    --accent-hover: #d6ff63;
+    --accent-pressed: #a8d417;
+    --accent-border: var(--accent);
+    --focus: #b3a1ff;
+    --disabled-bg: #24222f;
+    --on-disabled: #8f8ba3;
+    --success: #4fd1e8;
+    --danger: #ff7a66;
+    --warning: #f2b544;
+    --shadow-pop: 4px 4px 0 #9c85ff;
+    --shadow-card: 0 8px 24px -8px #000000b3;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0f0e17;
+  --ink: #f4f3f8;
+  --primary: #9c85ff;
+  --accent: #c6f432;
+  --ink-muted: #aaa6bd;
+  --surface: #1a1826;
+  --surface-sunken: #14131e;
+  --primary-soft: #2a2350;
+  --line: #2d2a3d;
+  --line-strong: #6e6a85;
+  --on-accent: #0f0e17;
+  --accent-hover: #d6ff63;
+  --accent-pressed: #a8d417;
+  --accent-border: var(--accent);
+  --focus: #b3a1ff;
+  --disabled-bg: #24222f;
+  --on-disabled: #8f8ba3;
+  --success: #4fd1e8;
+  --danger: #ff7a66;
+  --warning: #f2b544;
+  --shadow-pop: 4px 4px 0 #9c85ff;
+  --shadow-card: 0 8px 24px -8px #000000b3;
+}
