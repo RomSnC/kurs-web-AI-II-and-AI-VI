@@ -12,6 +12,7 @@
     login: "Log in", menu: "Menu",
     chipAge: "Ages 14–18", chipLessons: "25 sessions",
     heroTitle: "Build your own <span class=\"hl\">AI studio</span>",
+    heroCount: "25 lessons in four modules",
     heroLead: "25 club sessions: memes and class lore, data without fakes, your own meme generator, a class Discord bot and a site on GitHub Pages. And alongside it — your own AI agent.",
     ctaApply: "Join the course", ctaAbout: "About the course",
     illAlt: "Session snippet: the weak prompt “Make a funny caption about exams” becomes a strong one with a role, goal, context, format and limits",
