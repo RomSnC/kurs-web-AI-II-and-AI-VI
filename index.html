@@ -198,7 +198,13 @@
           <h2 class="h2" id="prog-title" data-i18n="progTitle">Програма: 4 модулі, 25 занять</h2>
           <p class="body muted" data-i18n="progLead">Від промптів і мемів через дані й дизайн до Discord-бота класу, сайту студії і власного ШІ-агента.</p>
         </div>
-        <button type="button" class="btn btn-secondary" id="toggle-all" aria-expanded="false">Розгорнути всі</button>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-secondary" id="toggle-all" aria-expanded="false">Розгорнути всі</button>
+          <a class="btn btn-primary" href="program.html">
+            <span data-i18n="progMore">Детальна програма</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
       </div>
       <div class="modules" data-list="modules"></div>
     </div>
@@ -324,7 +330,7 @@
       </div>
       <nav class="footer-nav" aria-label="Футер" data-i18n-attr="aria-label:footNav">
         <a href="#about" data-i18n="navAbout">Про курс</a>
-        <a href="#program" data-i18n="navProgram">Програма</a>
+        <a href="program.html" data-i18n="navProgram">Програма</a>
         <!-- TODO: сторінки «Для батьків» і «Політика конфіденційності» (M4), email гуртка. -->
         <a href="#" data-i18n="footParents">Для батьків</a>
         <a href="#" data-i18n="footPrivacy">Політика конфіденційності</a>

@@ -56,7 +56,28 @@
     okTitle: "Request sent", okText: "Thank you! A mentor will contact you soon.", okAgain: "Send another",
     footTag: "A club about ChatGPT, Codex and Gemini for teens aged 14–18.", footNav: "Footer",
     footParents: "For parents", footPrivacy: "Privacy policy", footContact: "Email us: [club email]",
-    footOrg: "Organizer: Software and Computer Museum"
+    footOrg: "Organizer: Software and Computer Museum",
+    progMore: "Full program",
+    /* Сторінка програми */
+    brandHome: "AI Studio — home", navSite: "Site sections",
+    crumbsLabel: "You are here", crumbHome: "AI Studio", crumbProgram: "Course program",
+    pgTitle: "From memes to the class <span class=\"hl sk-nowrap\">Discord bot</span>",
+    pgLead: "4 modules and 25 sessions. Every time — hands-on practice that adds a new piece to the class’s shared AI studio. And alongside it your own AI agent grows: from version 0.1 to 1.0.",
+    stLessonsL: "sessions", stModulesL: "modules", stAgeL: "student age", stPassL: "agent passport",
+    routeCap: "Course route: one cell is one session",
+    fmtTitle: "How a session works",
+    fmtLead: "Live sessions in a group with a mentor. Each one has three parts — always in this order.",
+    s1Title: "Theory", s1Text: "Explanations with school examples: “weak → strong” prompt cards, videos and safety notes.",
+    s2Title: "Practice", s2Text: "A task that adds a new piece to the class’s AI studio. Nothing goes in a drawer.",
+    s3Title: "Agent", s3Text: "A step for your personal AI agent — and a new version of its passport.",
+    n1: "Every session lists its skills: <strong>required</strong> and <strong>optional</strong>.",
+    n2: "A self-check quiz: after each answer — “Correct” or “Not quite” and an explanation. No points or percentages.",
+    modTitle: "Modules and sessions",
+    modLead: "Every module ends with a finished piece of the studio and a new version of the agent’s passport.",
+    modNavLabel: "Modules",
+    joinTitle: "Ready to build your studio?",
+    joinText: "Leave a request and a mentor will get in touch about the schedule and the next group.",
+    joinNote: "For students aged 14–18. ChatGPT under 18 needs written parental consent — we’ll send a template."
   };
 
   var META = {
@@ -71,6 +92,32 @@
       module: "Module", expandAll: "Expand all", collapseAll: "Collapse all"
     }
   };
+
+  // Заголовки інших сторінок (body[data-page]); лендинг бере META.
+  var PAGE_META = {
+    program: {
+      uk: { title: "Програма курсу — ШІ-студія",
+            desc: "Програма гуртка «ШІ-студія» для підлітків 14–18 років: 4 модулі, 25 занять, паспорт ШІ-агента від 0.1 до 1.0." },
+      en: { title: "Course program — AI Studio",
+            desc: "The AI Studio club program for teens aged 14–18: 4 modules, 25 sessions, an AI agent passport from 0.1 to 1.0." }
+    }
+  };
+
+  // Підписи сторінки програми, які малює скрипт.
+  var PROG_UI = {
+    uk: { tools: "Інструменти", passport: "Паспорт агента", lives: "Де живе агент", lessons: "Заняття модуля",
+          extra: "Додаткове", two: "2 заняття", session: "Заняття" },
+    en: { tools: "Tools", passport: "Agent passport", lives: "Where the agent lives", lessons: "Module sessions",
+          extra: "Extra", two: "2 sessions", session: "Session" }
+  };
+
+  // За таблицею «4 модулі, 25 занять» з README дизайн-системи «ШІ-студія».
+  var MODULE_INFO = [
+    { count: 4, tools: { uk: ["ChatGPT", "Gemini"], en: ["ChatGPT", "Gemini"] } },
+    { count: 4, tools: { uk: ["ChatGPT", "Google Таблиці", "Google Форми", "Gemini"], en: ["ChatGPT", "Google Sheets", "Google Forms", "Gemini"] } },
+    { count: 4, tools: { uk: ["Canvas у ChatGPT або Gemini", "Google Fonts", "WebAIM"], en: ["Canvas in ChatGPT or Gemini", "Google Fonts", "WebAIM"] } },
+    { count: 13, tools: { uk: ["Codex", "Python", "Discord", "GitHub", "Gemini"], en: ["Codex", "Python", "Discord", "GitHub", "Gemini"] } }
+  ];
 
   var TOOLS = {
     uk: [
@@ -206,8 +253,9 @@
     lang = next;
     var dict = lang === "en" ? EN : UK;
     document.documentElement.lang = lang;
-    document.title = META[lang].title;
-    var d = $('meta[name="description"]'); if (d) d.setAttribute("content", META[lang].desc);
+    var pm = (PAGE_META[document.body.getAttribute("data-page")] || META)[lang];
+    document.title = pm.title;
+    var d = $('meta[name="description"]'); if (d) d.setAttribute("content", pm.desc);
     $$("[data-i18n]").forEach(function (n) {
       var v = dict[n.getAttribute("data-i18n")]; if (v != null) n.innerHTML = v;
     });
@@ -217,7 +265,7 @@
       });
     });
     $$("[data-set-lang]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-set-lang") === lang)); });
-    renderTools(); renderPassport(); renderModules();
+    renderTools(); renderPassport(); renderModules(); renderProgram();
     if (persist) store("lang", lang);
   }
 
@@ -300,6 +348,147 @@
       box.appendChild(wrap);
     });
     syncToggleAll();
+  }
+
+  /* ---------- Сторінка програми ---------- */
+  function tagList(items) {
+    var ul = el("ul", "chips plain");
+    items.forEach(function (t) { var li = el("li"); li.appendChild(el("span", "tag", t)); ul.appendChild(li); });
+    return ul;
+  }
+
+  function renderProgram() {
+    var route = $('[data-list="route"]'), nav = $('[data-list="module-nav"]'), box = $('[data-list="program"]');
+    if (!route && !nav && !box) return;
+    var ui = PROG_UI[lang], mods = MODULES[lang], pass = PASSPORT[lang];
+
+    // Маршрут: сегмент на кожне заняття, групи за модулями.
+    if (route) {
+      route.textContent = "";
+      mods.forEach(function (m, i) {
+        var n = MODULE_INFO[i].count;
+        var li = el("li", "route-mod");
+        li.style.flexGrow = String(n);
+        var a = el("a", "route-link");
+        a.href = "#module-" + (i + 1);
+        var head = el("span", "route-head");
+        head.appendChild(el("span", "route-name", META[lang].module + " " + (i + 1)));
+        head.appendChild(el("span", "route-count", m.range));
+        a.appendChild(head);
+        var cells = el("span", "route-cells");
+        cells.setAttribute("aria-hidden", "true");
+        for (var k = 0; k < n; k++) cells.appendChild(el("span", "route-cell"));
+        a.appendChild(cells);
+        a.appendChild(el("span", "route-title", m.title));
+        li.appendChild(a);
+        route.appendChild(li);
+      });
+    }
+
+    if (nav) {
+      nav.textContent = "";
+      mods.forEach(function (m, i) {
+        var li = el("li");
+        var a = el("a", "mod-nav-link");
+        a.href = "#module-" + (i + 1);
+        a.appendChild(el("span", "mod-nav-num", String(i + 1)));
+        var t = el("span", "mod-nav-text");
+        t.appendChild(el("span", "mod-nav-title", m.title));
+        t.appendChild(el("span", "caption muted", m.range));
+        a.appendChild(t);
+        li.appendChild(a);
+        nav.appendChild(li);
+      });
+    }
+
+    if (box) {
+      box.textContent = "";
+      mods.forEach(function (m, i) {
+        var p = pass[i];
+        var sec = el("article", "mod");
+        sec.id = "module-" + (i + 1);
+        sec.setAttribute("aria-labelledby", "module-title-" + (i + 1));
+
+        var head = el("header", "mod-head");
+        head.appendChild(el("span", "mod-num", String(i + 1)));
+        var ht = el("div", "mod-head-text");
+        ht.appendChild(el("span", "caption mod-kicker", META[lang].module + " " + (i + 1) + " · " + m.range));
+        var h = el("h3", "h3 mod-title", m.title);
+        h.id = "module-title-" + (i + 1);
+        ht.appendChild(h);
+        head.appendChild(ht);
+        sec.appendChild(head);
+
+        var res = el("p", "mod-result body");
+        res.insertAdjacentHTML("afterbegin", '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.9 6.9L22 9.3l-5.5 4.7L18.2 21 12 17.3 5.8 21l1.7-7L2 9.3l7.1-.4z"/></svg>');
+        res.appendChild(el("span", null, m.result));
+        sec.appendChild(res);
+
+        var meta = el("dl", "mod-meta");
+        var d1 = el("div");
+        d1.appendChild(el("dt", "caption muted", ui.tools));
+        var dd1 = el("dd"); dd1.appendChild(tagList(MODULE_INFO[i].tools[lang])); d1.appendChild(dd1);
+        var d2 = el("div");
+        d2.appendChild(el("dt", "caption muted", ui.passport));
+        var dd2 = el("dd", "mod-pass");
+        dd2.appendChild(el("span", "ver", p[0]));
+        dd2.appendChild(el("span", null, p[2]));
+        d2.appendChild(dd2);
+        var d3 = el("div");
+        d3.appendChild(el("dt", "caption muted", ui.lives));
+        d3.appendChild(el("dd", "mod-lives", p[3]));
+        meta.appendChild(d1); meta.appendChild(d2); meta.appendChild(d3);
+        sec.appendChild(meta);
+
+        var lh = el("h4", "caption muted mod-lessons-h", ui.lessons);
+        lh.id = "module-lessons-" + (i + 1);
+        sec.appendChild(lh);
+        var ol = el("ol", "tl");
+        ol.setAttribute("aria-labelledby", "module-lessons-" + (i + 1));
+        m.lessons.forEach(function (l) {
+          var isExtra = l[0] === "+", isDouble = l[0].indexOf("–") > -1;
+          var li = el("li", "tl-item" + (isExtra ? " is-extra" : "") + (isDouble ? " is-double" : ""));
+          var num = el("span", "tl-num mono", l[0]);
+          num.setAttribute("aria-hidden", "true");
+          li.appendChild(num);
+          var b = el("div", "tl-body");
+          var srNum = isExtra ? ui.extra : ui.session + " " + l[0];
+          var title = el("span", "tl-title");
+          title.appendChild(el("span", "sr-only", srNum + ". "));
+          title.appendChild(document.createTextNode(l[1]));
+          b.appendChild(title);
+          var row = el("div", "tl-tags");
+          if (isDouble) row.appendChild(el("span", "chip chip-sm", ui.two));
+          row.appendChild(tagList(l[2]));
+          b.appendChild(row);
+          li.appendChild(b);
+          ol.appendChild(li);
+        });
+        sec.appendChild(ol);
+        box.appendChild(sec);
+      });
+    }
+    spyModules();
+  }
+
+  // Поточний модуль у бічному меню під час прокручування.
+  var spy = null;
+  function spyModules() {
+    if (spy) { spy.disconnect(); spy = null; }
+    var links = $$(".mod-nav-link");
+    if (!links.length || !("IntersectionObserver" in window)) return;
+    var vis = {};
+    spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { vis[en.target.id] = en.isIntersecting; });
+      var current = null;
+      $$(".mod").some(function (s) { if (vis[s.id]) { current = s.id; return true; } return false; });
+      if (!current) return;
+      links.forEach(function (a) {
+        if (a.getAttribute("href") === "#" + current) a.setAttribute("aria-current", "location");
+        else a.removeAttribute("aria-current");
+      });
+    }, { rootMargin: "-30% 0px -60% 0px" });
+    $$(".mod").forEach(function (s) { spy.observe(s); });
   }
 
   function allOpen() {
@@ -416,7 +605,7 @@
       entries.forEach(function (en) { if (en.isIntersecting) visible.add(en.target); else visible.delete(en.target); });
       bar.classList.toggle("is-hidden", visible.size > 0);
     });
-    [$("#hero-cta"), $("#apply")].forEach(function (t) { if (t) io.observe(t); });
+    [$("#hero-cta"), $("#apply"), $("#join")].forEach(function (t) { if (t) io.observe(t); });
   }
 
   /* ---------- Старт ---------- */

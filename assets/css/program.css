@@ -1,0 +1,161 @@
+/* ШІ-студія — сторінка програми курсу. Кольори й розміри — лише з tokens.css. */
+
+.sk-nowrap { white-space: nowrap; }
+.chips.plain { list-style: none; margin: 0; padding: 0; }
+.chip-sm { min-height: 28px; font-size: 14px; }
+
+/* ---------- Перший екран ---------- */
+.pg-hero { display: flex; flex-direction: column; gap: var(--space-8); padding-top: var(--space-12); }
+.pg-hero .display { max-width: 15ch; }
+.pg-lead { max-width: var(--reading-max); }
+
+.crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); color: var(--ink-muted); font-weight: 600; }
+.crumbs a { display: inline-flex; align-items: center; min-height: var(--tap-min); color: var(--link); }
+.crumbs [aria-current] { color: var(--ink); }
+
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-3); margin: 0; }
+.stat { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: var(--space-1); padding: var(--space-4) var(--space-6); border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); }
+.stat dt { font-weight: 600; }
+.stat-num { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 40px; line-height: 48px; letter-spacing: -0.02em; }
+
+/* Маршрут: сегмент на кожне заняття */
+.route { margin: 0; display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-6); border-radius: var(--radius-xl); background: var(--primary); color: var(--bg); }
+.route figcaption { color: inherit; font-weight: 600; }
+.route-bar { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--space-3); }
+.route-mod { flex-basis: 0; min-width: 0; }
+.route-link {
+  height: 100%; display: flex; flex-direction: column; gap: var(--space-2);
+  padding: var(--space-3); border-radius: var(--radius-md); background: var(--surface); color: var(--ink);
+  text-decoration: none; border: 2px solid var(--ink);
+  transition: transform 150ms ease-out, box-shadow 150ms ease-out;
+}
+.route-link:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--ink); }
+.route-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--space-2); font-size: 14px; line-height: 20px; font-weight: 600; }
+.route-count { color: var(--ink-muted); }
+.route-cells { display: flex; gap: 3px; }
+.route-cell { flex: 1 1 0; height: 20px; border-radius: 4px; background: var(--primary); }
+.route-mod:last-child .route-cell { background: var(--accent); box-shadow: inset 0 0 0 1px var(--ink); }
+.route-title { font-size: 14px; line-height: 20px; color: var(--ink-muted); overflow-wrap: break-word; hyphens: auto; }
+
+/* ---------- Шаблон заняття ---------- */
+.steps3 { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); position: relative; }
+.step3 { position: relative; display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-6); border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); }
+.step3:not(:last-child)::after {
+  content: ""; position: absolute; top: 48px; right: calc(-1 * var(--space-6) - 1px); width: var(--space-6); height: 2px; background: var(--ink);
+}
+.step3-num { width: var(--tap-min); height: var(--tap-min); border-radius: var(--radius-full); display: grid; place-items: center; background: var(--primary-soft); color: var(--primary); font-family: var(--font-display); font-weight: 700; font-size: 20px; }
+.step3.is-agent { border: 2px solid var(--ink); box-shadow: var(--shadow-pop); }
+.step3.is-agent .step3-num { background: var(--accent); color: var(--on-accent); box-shadow: inset 0 0 0 2px var(--ink); }
+
+.fmt-notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); }
+.fmt-note { display: flex; gap: var(--space-3); align-items: flex-start; padding: var(--space-4) var(--space-6); border-radius: var(--radius-md); background: var(--surface-sunken); }
+.fmt-note svg { width: 24px; height: 24px; flex: none; margin-top: 2px; color: var(--primary); }
+
+/* ---------- Модулі ---------- */
+.pg-layout { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: var(--space-12); align-items: start; }
+.mod-nav { position: sticky; top: 96px; }
+.mod-nav ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-2); }
+.mod-nav-link {
+  display: flex; gap: var(--space-3); align-items: flex-start; min-height: var(--tap-min);
+  padding: var(--space-3); border-radius: var(--radius-md); color: var(--ink); text-decoration: none;
+  border-left: 4px solid transparent;
+}
+.mod-nav-link:hover { background: var(--surface-sunken); }
+.mod-nav-link[aria-current] { background: var(--primary-soft); border-left-color: var(--primary); }
+.mod-nav-num { width: 32px; height: 32px; flex: none; border-radius: var(--radius-full); display: grid; place-items: center; background: var(--surface-sunken); font-family: var(--font-display); font-weight: 700; font-size: 14px; }
+.mod-nav-link[aria-current] .mod-nav-num { background: var(--primary); color: var(--bg); }
+.mod-nav-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.mod-nav-title { font-size: 16px; line-height: 22px; font-weight: 600; overflow-wrap: break-word; hyphens: auto; }
+
+.mod-list { display: flex; flex-direction: column; gap: var(--space-8); }
+.mod { scroll-margin-top: 96px; display: flex; flex-direction: column; gap: var(--space-6); padding: var(--space-8); border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); }
+.mod-head { display: flex; gap: var(--space-6); align-items: center; }
+.mod-num {
+  width: 80px; height: 80px; flex: none; border-radius: var(--radius-lg); display: grid; place-items: center;
+  background: var(--primary); color: var(--bg); font-family: var(--font-display); font-weight: 700; font-size: 40px; line-height: 1;
+}
+.mod:last-child .mod-num { background: var(--accent); color: var(--on-accent); box-shadow: inset 0 0 0 2px var(--ink); }
+.mod-head-text { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; }
+.mod-kicker { color: var(--ink-muted); font-weight: 600; }
+.mod-result { display: flex; gap: var(--space-3); align-items: flex-start; padding: var(--space-4) var(--space-6); border-radius: var(--radius-md); background: var(--primary-soft); }
+.mod-result svg { width: 24px; height: 24px; flex: none; margin-top: 2px; color: var(--primary); }
+
+.mod-meta { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); padding-bottom: var(--space-6); border-bottom: 1px solid var(--line); }
+.mod-meta > div { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
+.mod-meta dt { font-weight: 600; }
+.mod-meta dd { margin: 0; font-size: 16px; line-height: 24px; }
+.mod-pass { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); }
+.mod-lives { font-weight: 600; }
+.mod-lessons-h { margin: 0; font-weight: 600; font-family: var(--font-body); }
+
+/* Список занять — шкала з вузлами */
+.tl { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; position: relative; }
+.tl::before { content: ""; position: absolute; left: 23px; top: 24px; bottom: 24px; width: 2px; background: var(--line); }
+.tl-item { position: relative; display: flex; gap: var(--space-4); align-items: flex-start; padding-block: var(--space-2); }
+.tl-num {
+  position: relative; z-index: 1; flex: none; min-width: var(--tap-min); height: var(--tap-min); padding: 0 var(--space-2);
+  display: grid; place-items: center; border-radius: var(--radius-full);
+  background: var(--surface); border: 2px solid var(--primary); color: var(--primary); font-weight: 400;
+}
+.tl-item.is-double .tl-num { font-size: 14px; }
+.tl-item.is-extra .tl-num { border-style: dashed; color: var(--ink-muted); border-color: var(--line-strong); font-size: 20px; }
+.tl-body { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; padding: var(--space-3) var(--space-4); flex: 1 1 auto; border-radius: var(--radius-md); background: var(--surface-sunken); }
+.tl-item.is-extra .tl-body { background: transparent; border: 2px dashed var(--line-strong); }
+.tl-item.is-double .tl-body { box-shadow: inset 0 0 0 2px var(--ink); }
+.tl-title { font-weight: 600; overflow-wrap: break-word; }
+.tl-tags { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
+
+/* ---------- Заклик ---------- */
+.join {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-8);
+  padding: var(--space-12); border-radius: var(--radius-xl); background: var(--primary); color: var(--bg);
+}
+.join .h2 { color: inherit; }
+.join-note { margin: 0; font-weight: 600; }
+.join .btn-primary:hover { box-shadow: 4px 4px 0 var(--ink); }
+
+/* Активний пункт меню */
+.nav a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 8px; }
+.footer-nav a[aria-current="page"] { text-decoration: underline; }
+
+/* ---------- Планшет ---------- */
+@media (max-width: 1199px) {
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mod-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mod-meta > div:first-child { grid-column: 1 / -1; }
+}
+@media (max-width: 1023px) {
+  .pg-layout { grid-template-columns: minmax(0, 1fr); }
+  .mod-nav { display: none; }
+  .route-bar { flex-wrap: wrap; }
+  .route-mod { flex: 1 1 calc(50% - var(--space-3)) !important; }
+  .steps3 { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+  .step3:not(:last-child)::after { top: auto; bottom: calc(-1 * var(--space-4) - 1px); right: auto; left: 47px; width: 2px; height: var(--space-4); }
+}
+
+/* ---------- Телефон ---------- */
+@media (max-width: 767px) {
+  .pg-hero { padding-top: var(--space-6); gap: var(--space-6); }
+  .stat { padding: var(--space-3) var(--space-4); }
+  .stat-num { font-size: 28px; line-height: 36px; }
+  .route { padding: var(--space-4); border-radius: var(--radius-lg); }
+  .route-mod { flex-basis: 100% !important; }
+  .fmt-notes { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
+  .fmt-note { padding: var(--space-3) var(--space-4); }
+  .mod { padding: var(--space-4); gap: var(--space-4); }
+  .mod-head { gap: var(--space-4); align-items: flex-start; }
+  .mod-num { width: 56px; height: 56px; font-size: 28px; border-radius: var(--radius-md); }
+  .mod-result { padding: var(--space-3) var(--space-4); }
+  .mod-meta { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); padding-bottom: var(--space-4); }
+  .tl::before { left: 19px; }
+  .tl-item { gap: var(--space-3); }
+  .tl-num { min-width: 40px; height: 40px; font-size: 14px; }
+  .tl-body { padding: var(--space-3); }
+  .join { padding: var(--space-6); border-radius: var(--radius-lg); }
+  .join .btn { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route-link { transition: none; }
+  .route-link:hover { transform: none; }
+}

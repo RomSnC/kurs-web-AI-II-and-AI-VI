@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Програма курсу — ШІ-студія</title>
+<meta name="description" content="Програма гуртка «ШІ-студія» для підлітків 14–18 років: 4 модулі, 25 занять, паспорт ШІ-агента від 0.1 до 1.0.">
+<meta name="color-scheme" content="light dark">
+<script>
+  /* Тема до першого малювання, щоб не мерехтіло: збережена або тема пристрою. */
+  (function () {
+    try {
+      var t = localStorage.getItem("theme");
+      if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {}
+  })();
+</script>
+<link rel="preload" href="assets/fonts/Unbounded_700Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Onest_400Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/program.css">
+<script src="assets/js/site.js" defer></script>
+</head>
+<body data-page="program">
+
+<a class="skip" href="#main" data-i18n="skip">Перейти до змісту</a>
+
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="index.html" aria-label="ШІ-студія — на головну" data-i18n-attr="aria-label:brandHome">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 4 4-4 4"/><path d="M12 17h7"/></svg>
+      </span>
+      <span class="brand-name" data-i18n="brand">ШІ-студія</span>
+    </a>
+
+    <nav class="nav" aria-label="Розділи сайту" data-i18n-attr="aria-label:navSite">
+      <a href="index.html#about" data-i18n="navAbout">Про курс</a>
+      <a href="program.html" aria-current="page" data-i18n="navProgram">Програма</a>
+      <a href="index.html#organizer" data-i18n="navOrganizer">Організатор</a>
+      <a href="index.html#apply" data-i18n="navApply">Заявка</a>
+    </nav>
+
+    <div class="header-tools">
+      <div class="seg-wrap toggles">
+        <div class="seg" role="group" aria-label="Мова" data-i18n-attr="aria-label:langLabel" data-lang-switch>
+          <button type="button" data-set-lang="uk" lang="uk" aria-label="Українська" aria-pressed="true">UA</button>
+          <button type="button" data-set-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
+        </div>
+        <div class="seg" role="group" aria-label="Тема" data-i18n-attr="aria-label:themeLabel" data-theme-switch>
+          <button type="button" data-set-theme="light" aria-pressed="false" aria-label="Світла тема" title="Світла тема" data-i18n-attr="aria-label:themeLight;title:themeLight">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </button>
+          <button type="button" data-set-theme="dark" aria-pressed="false" aria-label="Темна тема" title="Темна тема" data-i18n-attr="aria-label:themeDark;title:themeDark">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg>
+          </button>
+        </div>
+      </div>
+      <!-- TODO: сторінка входу (M3). Поки що веде на заглушку. -->
+      <a class="btn btn-secondary login" href="#" data-i18n="login">Увійти</a>
+      <button type="button" class="btn btn-secondary menu-btn" aria-expanded="false" aria-controls="mobile-menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <span data-i18n="menu">Меню</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <div class="wrap">
+      <nav aria-label="Розділи сайту" data-i18n-attr="aria-label:navSite">
+        <a href="index.html#about" data-i18n="navAbout">Про курс</a>
+        <a href="program.html" aria-current="page" data-i18n="navProgram">Програма</a>
+        <a href="index.html#organizer" data-i18n="navOrganizer">Організатор</a>
+        <a href="index.html#apply" data-i18n="navApply">Заявка</a>
+      </nav>
+      <div class="toggles">
+        <div class="seg" role="group" aria-label="Мова" data-i18n-attr="aria-label:langLabel" data-lang-switch>
+          <button type="button" data-set-lang="uk" lang="uk" aria-label="Українська" aria-pressed="true">UA</button>
+          <button type="button" data-set-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
+        </div>
+        <div class="seg" role="group" aria-label="Тема" data-i18n-attr="aria-label:themeLabel" data-theme-switch>
+          <button type="button" data-set-theme="light" aria-pressed="false" aria-label="Світла тема" data-i18n-attr="aria-label:themeLight">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </button>
+          <button type="button" data-set-theme="dark" aria-pressed="false" aria-label="Темна тема" data-i18n-attr="aria-label:themeDark">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg>
+          </button>
+        </div>
+      </div>
+      <a class="btn btn-secondary" href="#" data-i18n="login">Увійти</a>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <!-- Перший екран: маршрут курсу -->
+  <section class="wrap" aria-labelledby="pg-title">
+    <div class="pg-hero">
+      <nav class="crumbs caption" aria-label="Де ти зараз" data-i18n-attr="aria-label:crumbsLabel">
+        <a href="index.html" data-i18n="crumbHome">ШІ-студія</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page" data-i18n="crumbProgram">Програма курсу</span>
+      </nav>
+      <h1 class="display" id="pg-title" data-i18n="pgTitle">Від мемів до <span class="hl sk-nowrap">Discord-бота</span> класу</h1>
+      <p class="lead muted pg-lead" data-i18n="pgLead">4 модулі й 25 занять. Щоразу — практика, яка додає нову частину до спільної ШІ-студії класу. А паралельно росте твій власний <span class="sk-nowrap">ШІ-агент</span>: від версії 0.1 до 1.0.</p>
+
+      <dl class="stats">
+        <div class="stat"><dt class="caption muted" data-i18n="stLessonsL">занять</dt><dd class="stat-num">25</dd></div>
+        <div class="stat"><dt class="caption muted" data-i18n="stModulesL">модулі</dt><dd class="stat-num">4</dd></div>
+        <div class="stat"><dt class="caption muted" data-i18n="stAgeL">вік учнів</dt><dd class="stat-num">14–18</dd></div>
+        <div class="stat"><dt class="caption muted" data-i18n="stPassL">паспорт агента</dt><dd class="stat-num"><span class="sk-nowrap">0.1 → 1.0</span></dd></div>
+      </dl>
+
+      <figure class="route">
+        <figcaption class="caption muted" id="route-cap" data-i18n="routeCap">Маршрут курсу: одна клітинка — одне заняття</figcaption>
+        <ol class="route-bar" aria-labelledby="route-cap" data-list="route"></ol>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Шаблон заняття -->
+  <section class="wrap section" id="format" aria-labelledby="fmt-title">
+    <div class="stack" style="gap: var(--space-8)">
+      <div class="stack" style="gap: var(--space-3); max-width: var(--reading-max)">
+        <h2 class="h2" id="fmt-title" data-i18n="fmtTitle">Як проходить заняття</h2>
+        <p class="body muted" data-i18n="fmtLead">Заняття наживо в групі з наставником. Кожне має три частини — завжди в цьому порядку.</p>
+      </div>
+
+      <ol class="steps3">
+        <li class="step3">
+          <span class="step3-num" aria-hidden="true">1</span>
+          <h3 class="h3" data-i18n="s1Title">Теорія</h3>
+          <p class="body muted" data-i18n="s1Text">Пояснення на шкільних прикладах: картки промптів «слабкий → сильний», відео й попередження про безпеку.</p>
+        </li>
+        <li class="step3">
+          <span class="step3-num" aria-hidden="true">2</span>
+          <h3 class="h3" data-i18n="s2Title">Практика</h3>
+          <p class="body muted" data-i18n="s2Text">Завдання, яке додає нову частину до ШІ-студії класу. Нічого не робиться «в стіл».</p>
+        </li>
+        <li class="step3 is-agent">
+          <span class="step3-num" aria-hidden="true">3</span>
+          <h3 class="h3" data-i18n="s3Title">Агент</h3>
+          <p class="body muted" data-i18n="s3Text">Крок для твого персонального ШІ-агента — і нова версія його паспорта.</p>
+        </li>
+      </ol>
+
+      <div class="fmt-notes">
+        <div class="fmt-note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <p class="body" data-i18n="n1">Під кожним заняттям — навички: <strong>обов’язкові</strong> і <strong>за бажанням</strong>.</p>
+        </div>
+        <div class="fmt-note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+          <p class="body" data-i18n="n2">Тест для самоперевірки: після відповіді — «Правильно» або «Не зовсім» і пояснення. Без балів і відсотків.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Модулі й заняття -->
+  <section class="wrap section" id="modules" aria-labelledby="mod-title">
+    <div class="stack" style="gap: var(--space-8)">
+      <div class="stack" style="gap: var(--space-3); max-width: var(--reading-max)">
+        <h2 class="h2" id="mod-title" data-i18n="modTitle">Модулі й заняття</h2>
+        <p class="body muted" data-i18n="modLead">Кожен модуль закінчується готовою частиною студії й новою версією паспорта агента.</p>
+      </div>
+
+      <div class="pg-layout">
+        <nav class="mod-nav" aria-label="Модулі" data-i18n-attr="aria-label:modNavLabel">
+          <ol data-list="module-nav"></ol>
+        </nav>
+        <div class="mod-list" data-list="program"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Заклик -->
+  <section class="wrap section" id="join" aria-labelledby="join-title">
+    <div class="join">
+      <div class="stack" style="gap: var(--space-4); max-width: 640px">
+        <h2 class="h2" id="join-title" data-i18n="joinTitle">Готовий збирати свою студію?</h2>
+        <p class="body" data-i18n="joinText">Залиш заявку — наставник зв’яжеться, щоб розповісти про розклад і найближчу групу.</p>
+        <p class="caption join-note" data-i18n="joinNote">Для учнів 14–18 років. Для ChatGPT до 18 років потрібна письмова згода батьків — шаблон дамо.</p>
+      </div>
+      <a class="btn btn-primary btn-lg" href="index.html#apply" id="join-cta">
+        <span data-i18n="ctaApply">Записатися на курс</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-top">
+      <div class="stack" style="gap: var(--space-3); max-width: 420px">
+        <span class="brand-name" data-i18n="brand">ШІ-студія</span>
+        <p class="body muted" data-i18n="footTag">Гурток про ChatGPT, Codex і Gemini для підлітків 14–18 років.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Футер" data-i18n-attr="aria-label:footNav">
+        <a href="index.html#about" data-i18n="navAbout">Про курс</a>
+        <a href="program.html" aria-current="page" data-i18n="navProgram">Програма</a>
+        <!-- TODO: сторінки «Для батьків» і «Політика конфіденційності» (M4), email гуртка. -->
+        <a href="#" data-i18n="footParents">Для батьків</a>
+        <a href="#" data-i18n="footPrivacy">Політика конфіденційності</a>
+        <a href="#" data-i18n="footContact">Написати нам: [email гуртка]</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span class="caption muted" data-i18n="footOrg">Організатор: Software and Computer Museum</span>
+      <div class="toggles">
+        <div class="seg" role="group" aria-label="Мова" data-i18n-attr="aria-label:langLabel" data-lang-switch>
+          <button type="button" data-set-lang="uk" lang="uk" aria-label="Українська" aria-pressed="true">UA</button>
+          <button type="button" data-set-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
+        </div>
+        <div class="seg" role="group" aria-label="Тема" data-i18n-attr="aria-label:themeLabel" data-theme-switch>
+          <button type="button" data-set-theme="light" aria-pressed="false" aria-label="Світла тема" data-i18n-attr="aria-label:themeLight">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </button>
+          <button type="button" data-set-theme="dark" aria-pressed="false" aria-label="Темна тема" data-i18n-attr="aria-label:themeDark">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="sticky-cta" id="sticky-cta">
+  <a class="btn btn-primary btn-lg" href="index.html#apply" data-i18n="ctaApply">Записатися на курс</a>
+</div>
+
+</body>
+</html>
