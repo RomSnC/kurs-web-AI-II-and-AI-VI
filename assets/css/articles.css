@@ -1,0 +1,63 @@
+/* ШІ-студія — список статей і сторінка статті. Кольори й розміри — лише з tokens.css. */
+
+.sk-nowrap { white-space: nowrap; }
+
+/* ---------- Хлібні крихти й перший екран ---------- */
+.crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); color: var(--ink-muted); font-weight: 600; }
+.crumbs a { display: inline-flex; align-items: center; min-height: var(--tap-min); color: var(--link); }
+.crumbs [aria-current] { color: var(--ink); }
+
+.art-hero { display: flex; flex-direction: column; gap: var(--space-6); padding-top: var(--space-12); max-width: 900px; }
+.art-hero .display { max-width: 18ch; }
+.art-hero .lead { max-width: var(--reading-max); }
+.art-meta { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
+
+/* Підказка англійською: в українській версії елемент порожній і не показується. */
+.lang-note:empty { display: none; }
+.lang-note { padding: var(--space-3) var(--space-4); border: 1px solid var(--line-strong); border-radius: var(--radius-md); background: var(--surface-sunken); max-width: var(--reading-max); }
+
+/* ---------- Список статей ---------- */
+.art-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); }
+.art-card {
+  height: 100%; display: flex; flex-direction: column; gap: var(--space-4);
+  padding: var(--space-6); border: 2px solid var(--ink); border-radius: var(--radius-lg);
+  background: var(--surface); color: var(--ink); text-decoration: none;
+  transition: transform 150ms ease-out, box-shadow 150ms ease-out;
+}
+.art-card:hover { transform: translate(-2px, -2px); box-shadow: var(--shadow-pop); }
+.art-card:hover .art-card-title { color: var(--primary); }
+.art-card-num { font-family: var(--font-mono); color: var(--primary); font-size: 14px; line-height: 20px; font-weight: 600; }
+.art-card-title { font-family: var(--font-display); font-weight: 500; font-size: 24px; line-height: 32px; letter-spacing: -0.01em; margin: 0; overflow-wrap: break-word; hyphens: auto; }
+.art-card .body { color: var(--ink-muted); }
+.art-card-more { margin-top: auto; display: inline-flex; align-items: center; gap: var(--space-2); font-weight: 600; color: var(--link); }
+.art-card-more svg { width: 20px; height: 20px; }
+
+/* ---------- Текст статті ---------- */
+.prose { max-width: var(--reading-max); display: flex; flex-direction: column; gap: var(--space-4); }
+.prose p { margin: 0; }
+.prose h2 { margin-top: var(--space-8); }
+.prose strong { font-weight: 600; }
+.prose ul { margin: 0; padding-left: var(--space-6); display: flex; flex-direction: column; gap: var(--space-2); }
+
+.callout { display: flex; flex-direction: column; gap: var(--space-4); margin-top: var(--space-8); padding: var(--space-8); border-radius: var(--radius-xl); background: var(--primary-soft); }
+.callout h2 { margin: 0; }
+.qs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-3); }
+.qs li { display: flex; gap: var(--space-4); align-items: flex-start; padding: var(--space-4); border-radius: var(--radius-md); background: var(--surface); }
+.qs-num { width: 32px; height: 32px; flex: none; border-radius: var(--radius-full); background: var(--primary); color: var(--bg); display: grid; place-items: center; font-family: var(--font-display); font-weight: 700; font-size: 16px; }
+
+.sources { max-width: var(--reading-max); display: flex; flex-direction: column; gap: var(--space-4); margin-top: var(--space-12); padding-top: var(--space-8); border-top: 1px solid var(--line); }
+.sources ul { margin: 0; padding-left: var(--space-6); display: flex; flex-direction: column; gap: var(--space-2); font-size: 16px; line-height: 26px; }
+.sources a { overflow-wrap: anywhere; }
+
+.art-next { display: flex; flex-wrap: wrap; gap: var(--space-4); margin-top: var(--space-12); }
+
+@media (max-width: 767px) {
+  .art-hero { padding-top: var(--space-8); }
+  .art-list { grid-template-columns: minmax(0, 1fr); }
+  .callout { padding: var(--space-6); }
+  .art-card-title { font-size: 20px; line-height: 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .art-card { transition: none; }
+  .art-card:hover { transform: none; }
+}

@@ -8,6 +8,7 @@
   var EN = {
     skip: "Skip to content", brand: "AI Studio", navLabel: "Page sections",
     navAbout: "About", navProgram: "Program", navOrganizer: "Organizer", navApply: "Apply",
+    navArticles: "Articles",
     langLabel: "Language", themeLabel: "Theme", themeLight: "Light theme", themeDark: "Dark theme",
     login: "Log in", menu: "Menu",
     chipAge: "Ages 14–18", chipLessons: "25 sessions",
@@ -78,7 +79,13 @@
     modNavLabel: "Modules",
     joinTitle: "Ready to build your studio?",
     joinText: "Leave a request and a mentor will get in touch about the schedule and the next group.",
-    joinNote: "For students aged 14–18. ChatGPT under 18 needs written parental consent — we’ll send a template."
+    joinNote: "For students aged 14–18. ChatGPT under 18 needs written parental consent — we’ll send a template.",
+    /* Статті */
+    crumbArticles: "Articles",
+    artListTitle: "Articles about <span class=\"hl\">AI</span>",
+    artListLead: "Short stories about ChatGPT, Codex and Gemini: what really happened, who counted what, and how to check loud headlines yourself.",
+    artLangNote: "The articles are available in Ukrainian only for now.",
+    artNum1: "Article 1", readTime5: "≈ 5 min read", backToArticles: "← All articles"
   };
 
   var META = {
@@ -96,6 +103,18 @@
 
   // Заголовки інших сторінок (body[data-page]); лендинг бере META.
   var PAGE_META = {
+    articles: {
+      uk: { title: "Статті — ШІ-студія",
+            desc: "Статті гуртка «ШІ-студія» для підлітків: історії про ChatGPT, Codex і Gemini та як перевіряти гучні заголовки." },
+      en: { title: "Articles — AI Studio",
+            desc: "AI Studio club articles for teens: stories about ChatGPT, Codex and Gemini and how to check loud headlines." }
+    },
+    "article-chatgpt": {
+      uk: { title: "Мільйон за кілька днів: як ChatGPT став зіркою — ШІ-студія",
+            desc: "Як ChatGPT набрав перший мільйон користувачів, звідки взялися «5 днів» і «100 мільйонів» та як перевірити будь-який рекорд." },
+      en: { title: "A million in a few days: how ChatGPT became a star — AI Studio",
+            desc: "How ChatGPT reached its first million users, where “5 days” and “100 million” came from, and how to check any record (article in Ukrainian)." }
+    },
     program: {
       uk: { title: "Програма курсу — ШІ-студія",
             desc: "Програма гуртка «ШІ-студія» для підлітків 14–18 років: 4 модулі, 25 занять, паспорт ШІ-агента від 0.1 до 1.0." },

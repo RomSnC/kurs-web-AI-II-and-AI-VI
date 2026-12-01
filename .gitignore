@@ -1,2 +1,25 @@
 # Заглушка сайту Software and Computer Museum — не стосується курсу
 museum.html
+
+# Внутрішні документи проєкту (ТЗ, хендоф, план) — не потрібні для роботи сайту
+*.docx
+Хендоф для Claude Code — ШІ-студія.md
+plan.md
+
+# Робочі матеріали для статей: чернетки, дослідження, вихідні тексти
+research-report.md
+content-plan.md
+articles/
+
+# Окремий приклад сторінки, на який сайт не посилається
+Strong_context_example/
+
+# Локальні налаштування Claude Code (запуск dev-сервера тощо)
+.claude/
+
+# Службові файли ОС і редакторів
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

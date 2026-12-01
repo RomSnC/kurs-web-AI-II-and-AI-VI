@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мільйон за кілька днів: як ChatGPT став зіркою — ШІ-студія</title>
+<meta name="description" content="Як ChatGPT набрав перший мільйон користувачів, звідки взялися «5 днів» і «100 мільйонів» та як перевірити будь-який рекорд.">
+<meta name="color-scheme" content="light dark">
+<script>
+  /* Тема до першого малювання, щоб не мерехтіло: збережена або тема пристрою. */
+  (function () {
+    try {
+      var t = localStorage.getItem("theme");
+      if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {}
+  })();
+</script>
+<link rel="preload" href="assets/fonts/Unbounded_700Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Onest_400Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/articles.css">
+<script src="assets/js/site.js" defer></script>
+</head>
+<body data-page="article-chatgpt">
+
+<a class="skip" href="#main" data-i18n="skip">Перейти до змісту</a>
+
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="index.html" aria-label="ШІ-студія — на головну" data-i18n-attr="aria-label:brandHome">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 4 4-4 4"/><path d="M12 17h7"/></svg>
+      </span>
+      <span class="brand-name" data-i18n="brand">ШІ-студія</span>
+    </a>
+
+    <nav class="nav" aria-label="Розділи сайту" data-i18n-attr="aria-label:navSite">
+      <a href="index.html#about" data-i18n="navAbout">Про курс</a>
+      <a href="program.html" data-i18n="navProgram">Програма</a>
+      <a href="articles.html" data-i18n="navArticles">Статті</a>
+      <a href="index.html#organizer" data-i18n="navOrganizer">Організатор</a>
+      <a href="index.html#apply" data-i18n="navApply">Заявка</a>
+    </nav>
+
+    <div class="header-tools">
+      <div class="seg-wrap toggles">
+        <div class="seg" role="group" aria-label="Мова" data-i18n-attr="aria-label:langLabel" data-lang-switch>
+          <button type="button" data-set-lang="uk" lang="uk" aria-label="Українська" aria-pressed="true">UA</button>
+          <button type="button" data-set-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
+        </div>
+        <div class="seg" role="group" aria-label="Тема" data-i18n-attr="aria-label:themeLabel" data-theme-switch>
+          <button type="button" data-set-theme="light" aria-pressed="false" aria-label="Світла тема" title="Світла тема" data-i18n-attr="aria-label:themeLight;title:themeLight">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </button>
+          <button type="button" data-set-theme="dark" aria-pressed="false" aria-label="Темна тема" title="Темна тема" data-i18n-attr="aria-label:themeDark;title:themeDark">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg>
+          </button>
+        </div>
+      </div>
+      <!-- TODO: сторінка входу (M3). Поки що веде на заглушку. -->
+      <a class="btn btn-secondary login" href="#" data-i18n="login">Увійти</a>
+      <button type="button" class="btn btn-secondary menu-btn" aria-expanded="false" aria-controls="mobile-menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <span data-i18n="menu">Меню</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <div class="wrap">
+      <nav aria-label="Розділи сайту" data-i18n-attr="aria-label:navSite">
+        <a href="index.html#about" data-i18n="navAbout">Про курс</a>
+        <a href="program.html" data-i18n="navProgram">Програма</a>
+        <a href="articles.html" data-i18n="navArticles">Статті</a>
+        <a href="index.html#organizer" data-i18n="navOrganizer">Організатор</a>
+        <a href="index.html#apply" data-i18n="navApply">Заявка</a>
+      </nav>
+      <div class="toggles">
+        <div class="seg" role="group" aria-label="Мова" data-i18n-attr="aria-label:langLabel" data-lang-switch>
+          <button type="button" data-set-lang="uk" lang="uk" aria-label="Українська" aria-pressed="true">UA</button>
+          <button type="button" data-set-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
+        </div>
+        <div class="seg" role="group" aria-label="Тема" data-i18n-attr="aria-label:themeLabel" data-theme-switch>
+          <button type="button" data-set-theme="light" aria-pressed="false" aria-label="Світла тема" data-i18n-attr="aria-label:themeLight">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </button>
+          <button type="button" data-set-theme="dark" aria-pressed="false" aria-label="Темна тема" data-i18n-attr="aria-label:themeDark">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg>
+          </button>
+        </div>
+      </div>
+      <a class="btn btn-secondary" href="#" data-i18n="login">Увійти</a>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <article class="wrap section" aria-labelledby="art-title" lang="uk">
+    <header class="art-hero">
+      <nav class="crumbs caption" aria-label="Де ти зараз" data-i18n-attr="aria-label:crumbsLabel">
+        <a href="index.html" data-i18n="crumbHome">ШІ-студія</a>
+        <span aria-hidden="true">/</span>
+        <a href="articles.html" data-i18n="crumbArticles">Статті</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Мільйон за кілька днів</span>
+      </nav>
+      <div class="art-meta">
+        <span class="chip" data-i18n="artNum1">Стаття 1</span>
+        <span class="chip" data-i18n="readTime5">≈ 5 хв читання</span>
+      </div>
+      <h1 class="display" id="art-title">Мільйон за кілька днів: як ChatGPT став <span class="hl">зіркою</span></h1>
+      <p class="lead muted">Уяви: у середу компанія викладає в інтернет нову програму, а вже в понеділок нею користується мільйон людей. Без реклами по телевізору, без знаменитостей у роликах. Саме так усе почалося з ChatGPT. Розберімося, що тоді сталося і чому до гучних рекордів про нього варто ставитися уважно.</p>
+      <p class="lang-note body" lang="en" data-i18n="artLangNote"></p>
+    </header>
+
+    <div class="prose">
+      <h2 class="h2">Запуск, якого ніхто не чекав</h2>
+      <p>30 листопада 2022 року компанія OpenAI відкрила доступ до ChatGPT. Це <strong>чат-бот</strong> — програма, з якою можна листуватися, як із людиною: ти пишеш питання чи прохання, а вона відповідає текстом.</p>
+      <p>Чат-боти існували й раніше, але цей швидко став темою розмов у школах, офісах і соцмережах. Люди просили його пояснити домашку, придумати вірш, написати лист. І ділилися скриншотами з друзями, а ті теж ішли пробувати.</p>
+
+      <h2 class="h2">Перший мільйон</h2>
+      <p>5 грудня 2022 року керівник OpenAI Сем Альтман написав у твіттері, що ChatGPT перетнув позначку в один мільйон користувачів. Невдовзі заголовки по всьому світу повторювали: «Мільйон за 5 днів!»</p>
+      <p>Але подивися уважно на сам твіт. Альтман не писав «за 5 днів». Він написав лише, що ChatGPT запустили в середу, а сьогодні в нього вже мільйон користувачів. Число «5» порахували журналісти: від 30 листопада до 5 грудня якраз п’ять днів. Підрахунок правильний, але це висновок медіа, а не слова самого автора.</p>
+      <p>Чому це важливо? Різниця здається дрібною, але саме з таких дрібниць починаються неточності. Хтось переказує новину, додає «рівно за п’ять днів», хтось інший скорочує ще більше — і за рік уже ніхто не пам’ятає, що сказав автор насправді. Найнадійніше — знайти першоджерело: сам допис, блог компанії чи звіт дослідників.</p>
+
+      <h2 class="h2">Сто мільйонів за місяць</h2>
+      <p>Далі було ще гучніше. На початку лютого 2023 року агенція Reuters повідомила про оцінку швейцарського банку UBS: у січні ChatGPT мав близько 100 мільйонів <strong>активних користувачів</strong> на місяць. Активний користувач — це людина, яка справді заходила в програму за певний час (тут — за місяць), а не просто колись зареєструвалася.</p>
+      <p>UBS назвав ChatGPT найшвидше зростаючим застосунком для звичайних людей. Для порівняння: за даними аналітичної компанії Sensor Tower, TikTok ішов до 100 мільйонів дев’ять місяців, а Instagram — два з половиною роки.</p>
+      <p>Важлива деталь: це не офіційні цифри OpenAI. Банк робив оцінку на основі даних сервісу Similarweb, який стежить за відвідуваністю сайтів. Тобто це розрахунок спостерігача збоку.</p>
+
+      <h2 class="h2">Рекорд, який «забрали»</h2>
+      <p>У липні 2023 року компанія Meta запустила Threads — застосунок, схожий на твіттер. За 5 днів у ньому зареєструвалися 100 мільйонів людей, і медіа, зокрема Al Jazeera, написали, що Threads побив рекорд ChatGPT.</p>
+      <p>Звучить переконливо. Але чи чесне це порівняння? Не зовсім. У Threads рахували <strong>реєстрації</strong>, тобто скільки людей створили акаунт. У ChatGPT рахували <strong>місячних користувачів</strong>, тобто скільки людей справді ним користувалися. Це різні речі. Уяви, що один клас рахує, скільки учнів записалися в гурток, а інший — скільки учнів реально прийшли на заняття за місяць. Перемогу тут оголосити неможливо: змагання йшли за різними правилами.</p>
+      <p>Тому найточніше сказати так: ChatGPT був найшвидше зростаючим застосунком на той момент — за оцінкою банку UBS.</p>
+
+      <section class="callout" aria-labelledby="check-title">
+        <h2 class="h2" id="check-title">Перевір факт</h2>
+        <p>Коли бачиш у новинах рекорд — «найшвидший», «найбільший», «перший в історії», — постав собі три питання.</p>
+        <ol class="qs">
+          <li><span class="qs-num" aria-hidden="true">1</span><p><strong>Хто рахує?</strong> Сама компанія, незалежний аналітик чи журналіст, який склав дві дати? У нашій історії мільйон оголосив Альтман, «5 днів» порахували медіа, а «100 мільйонів» оцінив банк.</p></li>
+          <li><span class="qs-num" aria-hidden="true">2</span><p><strong>Що саме рахують?</strong> Реєстрації, активних користувачів за місяць чи ще щось? Без цього числа не можна порівнювати між собою.</p></li>
+          <li><span class="qs-num" aria-hidden="true">3</span><p><strong>Коли рахували?</strong> Рекорд «найшвидший в історії» прожив лише кілька місяців, поки не з’явився Threads. Число, правдиве в січні 2023 року, могло застаріти вже влітку.</p></li>
+        </ol>
+        <p><strong>Спробуй сам:</strong> знайди в новинах будь-який рекорд про застосунок чи гру й відповідай на ці три питання. Якщо хоча б на одне відповіді немає, до рекорду варто поставитися обережно.</p>
+      </section>
+
+      <p>Ці три питання знадобляться тобі й далі. У наступній статті ти побачиш, як Google відповіла на ChatGPT і чому порівнювати чат-боти за кількістю людей знову не так просто, як здається.</p>
+    </div>
+
+    <section class="sources" aria-labelledby="src-title">
+      <h2 class="h3" id="src-title">Джерела</h2>
+      <ul>
+        <li>OpenAI. <em>Introducing ChatGPT</em> — <a href="https://openai.com/index/chatgpt/" rel="noopener">openai.com/index/chatgpt</a></li>
+        <li>Wikipedia: ChatGPT — <a href="https://en.wikipedia.org/wiki/ChatGPT" rel="noopener">en.wikipedia.org/wiki/ChatGPT</a></li>
+        <li>Твіт Сема Альтмана про 1 млн користувачів (05.12.2022) — <a href="https://x.com/sama/status/1599668808285028353" rel="noopener">x.com/sama/status/1599668808285028353</a></li>
+        <li>Entrepreneur: ChatGPT і 1 млн користувачів за 5 днів — <a href="https://india.entrepreneur.com/news-and-trends/internet-sensation-chatgpt-crosses-1-million-users-in-5-days/440390" rel="noopener">india.entrepreneur.com</a></li>
+        <li>Reuters Business: оцінка UBS про 100 млн місячних користувачів (лютий 2023) — <a href="https://x.com/ReutersBiz/status/1621372910857486338" rel="noopener">x.com/ReutersBiz/status/1621372910857486338</a></li>
+        <!-- TODO: знайти пряме посилання на дані Sensor Tower перед публікацією. -->
+        <li>Sensor Tower: час до 100 млн користувачів у TikTok та Instagram (наведено опосередковано; пряме посилання знайти перед публікацією)</li>
+        <li>Al Jazeera: Threads і 100 млн користувачів за 5 днів — <a href="https://www.aljazeera.com/news/2023/7/10/threads-hits-100-million-users-in-five-days-in-record-surge" rel="noopener">aljazeera.com</a></li>
+        <li>PYMNTS: Threads і рекорд ChatGPT — <a href="https://www.pymnts.com/meta/2023/threads-tops-chatgpt-record-with-100-million-users-5-days" rel="noopener">pymnts.com</a></li>
+        <li>Дослідницький звіт серії, розділи 1.2, 4.1 і 4.2 (стан на 24.11.2026)</li>
+      </ul>
+    </section>
+
+    <div class="art-next">
+      <a class="btn btn-secondary" href="articles.html" data-i18n="backToArticles">← Усі статті</a>
+    </div>
+  </article>
+
+</main>
+
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-top">
+      <div class="stack" style="gap: var(--space-3); max-width: 420px">
+        <span class="brand-name" data-i18n="brand">ШІ-студія</span>
+        <p class="body muted" data-i18n="footTag">Гурток про ChatGPT, Codex і Gemini для підлітків 14–18 років.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Футер" data-i18n-attr="aria-label:footNav">
+        <a href="index.html#about" data-i18n="navAbout">Про курс</a>
+        <a href="program.html" data-i18n="navProgram">Програма</a>
+        <a href="articles.html" data-i18n="navArticles">Статті</a>
+        <!-- TODO: сторінки «Для батьків» і «Політика конфіденційності» (M4), email гуртка. -->
+        <a href="#" data-i18n="footParents">Для батьків</a>
+        <a href="#" data-i18n="footPrivacy">Політика конфіденційності</a>
+        <a href="#" data-i18n="footContact">Написати нам: [email гуртка]</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span class="caption muted" data-i18n="footOrg">Організатор: Software and Computer Museum</span>
+      <div class="toggles">
+        <div class="seg" role="group" aria-label="Мова" data-i18n-attr="aria-label:langLabel" data-lang-switch>
+          <button type="button" data-set-lang="uk" lang="uk" aria-label="Українська" aria-pressed="true">UA</button>
+          <button type="button" data-set-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
+        </div>
+        <div class="seg" role="group" aria-label="Тема" data-i18n-attr="aria-label:themeLabel" data-theme-switch>
+          <button type="button" data-set-theme="light" aria-pressed="false" aria-label="Світла тема" data-i18n-attr="aria-label:themeLight">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </button>
+          <button type="button" data-set-theme="dark" aria-pressed="false" aria-label="Темна тема" data-i18n-attr="aria-label:themeDark">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="sticky-cta" id="sticky-cta">
+  <a class="btn btn-primary btn-lg" href="index.html#apply" data-i18n="ctaApply">Записатися на курс</a>
+</div>
+
+</body>
+</html>
